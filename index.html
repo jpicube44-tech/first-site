@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NathiCakes | Handmade Cakes in New Delhi</title>
+  <meta name="description" content="NathiCakes bakes custom cakes for birthdays, weddings and every celebration in New Delhi.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #fdf8f3;
+      --ink: #2b2118;
+      --muted: #6f6257;
+      --green: #1e4634;
+      --green-dark: #143024;
+      --gold: #d4af37;
+      --gold-deep: #9a7b1c;
+      --card: #ffffff;
+      --line: #ece4d2;
+      --whatsapp: #25d366;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Inter", system-ui, sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    a { color: inherit; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+    /* Nav */
+    nav {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 22px 0;
+    }
+    .logo { font-family: "Fraunces", serif; font-size: 1.5rem; font-weight: 700; text-decoration: none; }
+    header { background: radial-gradient(ellipse at top, #275a43 0%, var(--green) 55%, var(--green-dark) 100%); color: var(--cream); }
+    .logo span { color: var(--gold); }
+    nav ul { display: flex; gap: 28px; list-style: none; }
+    nav ul a { text-decoration: none; color: rgba(253, 248, 243, .75); font-weight: 500; }
+    nav ul a:hover { color: var(--gold); }
+
+    /* Hero */
+    .hero { padding: 80px 0 100px; text-align: center; }
+    .tag {
+      display: inline-block; padding: 6px 14px; border-radius: 999px;
+      background: rgba(212, 175, 55, .15); border: 1px solid rgba(212, 175, 55, .4);
+      color: var(--gold); font-size: .85rem; font-weight: 600;
+      margin-bottom: 24px;
+    }
+    h1 {
+      font-family: "Fraunces", serif;
+      font-size: clamp(3.4rem, 9.5vw, 7rem);
+      line-height: 1; letter-spacing: -0.02em; margin-bottom: 22px;
+      text-wrap: balance;
+    }
+    h1 em { font-style: normal; color: var(--gold); }
+    .hero p { font-size: 1.15rem; color: rgba(253, 248, 243, .8); max-width: 560px; margin: 0 auto 36px; }
+    .btn {
+      display: inline-block; padding: 14px 28px; border-radius: 999px;
+      background: var(--gold); color: var(--green-dark); text-decoration: none; font-weight: 600;
+      transition: transform .15s ease, background .15s ease;
+    }
+    .btn:hover { transform: translateY(-2px); background: #e0bf4f; }
+
+    /* Sections */
+    section { padding: 80px 0; border-top: 1px solid var(--line); }
+    section:first-child { border-top: none; }
+    h2 { font-family: "Fraunces", serif; font-size: 2.2rem; margin-bottom: 12px; color: var(--green); }
+    h2::after { content: ""; display: block; width: 48px; height: 3px; background: var(--gold); border-radius: 2px; margin-top: 10px; }
+    .lead { color: var(--muted); max-width: 560px; margin-bottom: 40px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 20px; }
+    .card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 28px;
+    }
+    .card .icon { font-size: 2rem; margin-bottom: 12px; }
+    .card { border-top: 3px solid var(--gold); }
+    .card h3 { font-size: 1.1rem; margin-bottom: 6px; color: var(--green); }
+    .card p { color: var(--muted); font-size: .95rem; }
+
+    .work { aspect-ratio: 4 / 3; border-radius: 18px; display: flex; align-items: flex-end; padding: 20px; color: #fff; font-weight: 600; }
+    .w1 { background: linear-gradient(135deg, #2f6b50, var(--green-dark)); }
+    .w2 { background: linear-gradient(135deg, #e0bf4f, var(--gold-deep)); }
+    .w3 { background: linear-gradient(135deg, var(--green), #0d2219); box-shadow: inset 0 0 0 2px var(--gold); }
+
+    .contact-box {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 20px;
+    }
+    .contact-box .card strong { display: block; font-size: 1.05rem; margin-top: 4px; color: var(--green); }
+    .contact-box .card strong a { display: inline-block; padding: 8px 0; }
+
+    footer { padding: 40px 0 110px; text-align: center; color: rgba(253, 248, 243, .75); font-size: .9rem; background: var(--green-dark); }
+    footer strong { color: var(--gold); }
+
+    /* WhatsApp floating button */
+    .whatsapp {
+      position: fixed; right: 22px; bottom: 22px; z-index: 100;
+      display: flex; align-items: center; gap: 10px;
+      background: var(--whatsapp); color: #fff; text-decoration: none;
+      padding: 14px 20px; border-radius: 999px; font-weight: 600;
+      box-shadow: 0 8px 24px rgba(37, 211, 102, .4);
+      transition: transform .15s ease;
+    }
+    .whatsapp:hover { transform: scale(1.05); }
+    .whatsapp svg { width: 24px; height: 24px; fill: #fff; }
+
+    @media (max-width: 640px) {
+      nav ul { display: none; }
+      .br-wide { display: none; }
+      .hero { padding: 40px 0 64px; }
+      .hero p { font-size: 1.05rem; text-wrap: balance; }
+      section { padding: 56px 0; }
+      h2 { font-size: 1.9rem; }
+      .lead { margin-bottom: 28px; }
+      .grid { gap: 14px; }
+      .card { padding: 22px; }
+      .work { aspect-ratio: 16 / 9; }
+      .whatsapp span { display: none; }
+      .whatsapp { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+   <div class="wrap">
+    <nav>
+      <a href="#" class="logo">Nathi<span>Cakes</span></a>
+      <ul>
+        <li><a href="#what-we-do">What we do</a></li>
+        <li><a href="#our-work">Our work</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="hero">
+      <div class="tag">🎂 Freshly baked in New Delhi</div>
+      <h1>Cakes made with <em>love</em>, <br class="br-wide">delivered with&nbsp;joy.</h1>
+      <p>Custom cakes for birthdays, weddings and every little celebration in between, baked fresh to order.</p>
+      <a href="#contact" class="btn">Order your cake</a>
+    </div>
+   </div>
+  </header>
+
+  <main>
+    <section id="what-we-do">
+      <div class="wrap">
+        <h2>What we do</h2>
+        <p class="lead">From simple tea cakes to three-tier showstoppers, everything is made by hand with quality ingredients.</p>
+        <div class="grid">
+          <div class="card">
+            <div class="icon">🎉</div>
+            <h3>Birthday cakes</h3>
+            <p>Themed designs, favourite flavours and a name on top, ready for the big day.</p>
+          </div>
+          <div class="card">
+            <div class="icon">💍</div>
+            <h3>Wedding cakes</h3>
+            <p>Elegant tiered cakes designed around your colours and celebration.</p>
+          </div>
+          <div class="card">
+            <div class="icon">🧁</div>
+            <h3>Cupcakes &amp; treats</h3>
+            <p>Party boxes, eggless options and gift hampers for any occasion.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="our-work">
+      <div class="wrap">
+        <h2>Our work</h2>
+        <p class="lead">A few favourites from our kitchen. Real photos coming soon.</p>
+        <div class="grid">
+          <div class="work w1">Caramel drip cake</div>
+          <div class="work w2">Rose floral tier</div>
+          <div class="work w3">Chocolate truffle</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <h2>Contact</h2>
+        <p class="lead">Tell us your date, flavour and idea. We usually reply within an hour.</p>
+        <div class="contact-box">
+          <div class="card">
+            📍 Location
+            <strong>New Delhi, India</strong>
+          </div>
+          <div class="card">
+            📞 Phone / WhatsApp
+            <strong><a href="https://wa.me/918800323967">+91 88003 23967</a></strong>
+          </div>
+          <div class="card">
+            🕘 Hours
+            <strong>Mon–Sun, 9am – 9pm</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 <strong>NathiCakes</strong> · New Delhi
+  </footer>
+
+  <a class="whatsapp" href="https://wa.me/918800323967?text=Hi%20NathiCakes%2C%20I%27d%20like%20to%20order%20a%20cake" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.04 3C9.4 3 4 8.38 4 15c0 2.12.56 4.19 1.62 6.01L4 29l8.17-1.6A12.02 12.02 0 0 0 16.04 27C22.67 27 28 21.62 28 15S22.67 3 16.04 3zm0 21.8c-1.8 0-3.56-.48-5.1-1.4l-.37-.22-4.85.95.97-4.72-.24-.38A9.75 9.75 0 0 1 6.2 15c0-5.4 4.42-9.8 9.84-9.8 5.42 0 9.8 4.4 9.8 9.8 0 5.41-4.38 9.8-9.8 9.8zm5.4-7.33c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.6-.92-2.2-.24-.57-.48-.5-.67-.5h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.48.71.31 1.27.5 1.7.63.71.23 1.36.2 1.88.12.57-.09 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/></svg>
+    <span>Chat on WhatsApp</span>
+  </a>
+
+</body>
+</html>
